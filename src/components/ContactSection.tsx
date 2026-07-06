@@ -9,10 +9,30 @@ interface ContactSectionProps {
 export const ContactSection = ({ branch }: ContactSectionProps) => {
   const [submitted, setSubmitted] = useState(false)
   const isCommercial = branch === 'commercial'
+  const formName = isCommercial ? 'contact-commercial' : 'contact-residential'
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    setSubmitted(true)
+    const form = e.currentTarget
+    const data = new FormData(form)
+    
+    try {
+      const response = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(data as unknown as Record<string, string>).toString(),
+      })
+      
+      if (response.ok) {
+        setSubmitted(true)
+      } else {
+        console.error('Form submission failed:', response.statusText)
+        alert('Form submission failed. Please try again.')
+      }
+    } catch (error) {
+      console.error('Form submission error:', error)
+      alert('Form submission error. Please try again.')
+    }
   }
 
   return (
@@ -79,7 +99,18 @@ export const ContactSection = ({ branch }: ContactSectionProps) => {
                 <p className="text-slate-600">We will be in touch shortly.</p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form name={formName} method="POST" data-netlify="true" data-netlify-honeypot="bot-field" onSubmit={handleSubmit} className="space-y-5">
+                <input type="hidden" name="form-name" value={formName} />
+                {isCommercial && (
+                  <div className="space-y-2">
+                    <label htmlFor="company" className="text-sm font-medium text-slate-700">Company / Business name</label>
+                    <input
+                      id="company"
+                      name="company"
+                      className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-blue-500"
+                    />
+                  </div>
+                )}
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div className="space-y-2">
                     <label htmlFor="name" className="text-sm font-medium text-slate-700">Name</label>
@@ -127,9 +158,6 @@ export const ContactSection = ({ branch }: ContactSectionProps) => {
                 >
                   Send enquiry
                 </Button>
-                <p className="text-xs text-slate-500 text-center">
-                  This is a demo form. In production it can connect to your CRM or email service.
-                </p>
               </form>
             )}
           </div>

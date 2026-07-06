@@ -24,19 +24,20 @@ import { Button } from '@/components/ui/button'
 import { Navbar } from '@/components/Navbar'
 import { Footer } from '@/components/Footer'
 import { ContactSection } from '@/components/ContactSection'
+import { Helmet } from 'react-helmet-async'
 
 const services = [
   {
     icon: Building2,
     photo: '/images/commercial/commercial-fitout-fcu.JPEG',
     title: 'Commercial installation',
-    description: 'Design and installation of VRV/VRF, ducted, cassette, package and split systems for offices, retail and industrial sites.',
+    description: 'Design, installation and commissioning of VRV/VRF, ducted, cassette, package and split systems, as well as ventilation systems, mechanical plant, pumps, motors, fans and associated mechanical services for commercial, retail and industrial facilities.',
   },
   {
     icon: Settings,
     photo: '/images/commercial/IMG_0364.JPEG',
     title: 'Preventative maintenance',
-    description: 'Scheduled maintenance programs that keep critical HVAC equipment running, reduce downtime and extend system life.',
+    description: 'Scheduled maintenance programs that keep critical air conditioning equipment running, reduce downtime and extend system life.'
   },
   {
     icon: Wrench,
@@ -53,7 +54,7 @@ const services = [
 ]
 
 const trustItems = [
-  { icon: Building2, label: 'Commercial HVAC' },
+  { icon: Building2, label: 'Commercial AC' },
   { icon: Settings, label: 'Preventative Maintenance' },
   { icon: Wrench, label: 'Breakdown & Repairs' },
   { icon: Gauge, label: 'All things mechanical' },
@@ -74,15 +75,20 @@ const sectors = [
 const galleryPhotos = [
   { src: '/images/commercial/commercial-fitout-fcu.JPEG', alt: 'Commercial fitout FCU installation' },
   { src: '/images/commercial/commercial-installation-ducted.JPEG', alt: 'Commercial installation ducted system' },
-  { src: '/images/commercial/IMG_0675.JPEG', alt: 'Commercial HVAC project' },
+  { src: '/images/commercial/IMG_0675.JPEG', alt: 'Commercial air conditioning project' },
   { src: '/images/commercial/IMG_1263.JPEG', alt: 'Commercial mechanical installation' },
   { src: '/images/commercial/car-park-exhaust-shaft.JPEG', alt: 'Car park exhaust shaft replacement' },
-  { src: '/images/commercial/IMG_0925.JPEG', alt: 'Commercial HVAC works' },
+  { src: '/images/commercial/IMG_0925.JPEG', alt: 'Commercial air conditioning works' },
 ]
 
 const CommercialSite = () => {
   return (
     <div className="min-h-screen bg-white text-slate-900">
+      <Helmet>
+        <title>Commercial Air Conditioning Sydney | MTSG AC Installation & Service</title>
+        <meta name="description" content="Expert commercial air conditioning installation, maintenance and repair across Sydney. VRV/VRF, ducted, cassette and package systems for offices, retail, industrial and hospitality. Call (02) 4401 9847." />
+        <link rel="canonical" href="https://mtsg-air-conditioning.netlify.app/commercial" />
+      </Helmet>
       <Navbar branch="commercial" />
 
       {/* Hero — real photo background */}
@@ -90,7 +96,7 @@ const CommercialSite = () => {
         <div className="absolute inset-0">
           <img
             src="/images/commercial/IMG_4951.JPEG"
-            alt="Commercial HVAC plant on Sydney rooftop"
+            alt="Commercial air conditioning plant on Sydney rooftop"
             className="w-full h-full object-cover object-center opacity-40"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/75 to-slate-900/30" />
@@ -103,7 +109,7 @@ const CommercialSite = () => {
             className="max-w-3xl"
           >
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-300 text-sm font-medium mb-6">
-              <Building2 className="w-4 h-4" /> Commercial HVAC & mechanical services
+              <Building2 className="w-4 h-4" /> Commercial air conditioning & mechanical services
             </div>
             <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-6">
               The team behind Sydney's critical building systems
@@ -168,7 +174,7 @@ const CommercialSite = () => {
           <div className="text-center max-w-3xl mx-auto mb-14">
             <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Commercial services</h2>
             <p className="text-lg text-slate-600">
-              End-to-end HVAC solutions for buildings that cannot afford to stop.
+              End-to-end Mechanical Services solutions for buildings that cannot afford to stop.
             </p>
           </div>
           {/* Hero card */}
@@ -217,19 +223,19 @@ const CommercialSite = () => {
                 Why facilities teams choose MTSG
               </h2>
               <p className="text-lg text-slate-600 mb-8 leading-relaxed">
-                We specialise in commercial HVAC installations, preventative maintenance,
+                We specialise in commercial air conditioning installations, preventative maintenance,
                 breakdown response and the full scope of mechanical services. Our team works
                 with facilities managers, builders and property owners across the Sydney Greater Region.
               </p>
               <ul className="space-y-4">
                 {[
-                  'Dedicated account management for multi-site portfolios',
-                  'Planned maintenance that reduces emergency callouts',
-                  'Clear reporting and job documentation',
-                  'Asset management — equipment condition tracking, service history and lifecycle planning to reduce reactive spend',
-                  'Rigorous safety management on every site',
-                  'Documented service history and compliance reporting',
-                  'Specialist skills — thermal imaging, laser alignment, VSD programming',
+                  'Dedicated account management for single and multi-site portfolios, providing one consistent point of contact and streamlined communication.',
+                  'Proactive planned maintenance programs designed to maximise equipment reliability, extend asset life and minimise costly emergency callouts.',
+                  'Comprehensive digital reporting with detailed job documentation, photographs, recommendations and service records for complete transparency.',
+                  'Asset lifecycle management including equipment condition assessments, maintenance history, performance monitoring and replacement planning to reduce reactive expenditure.',
+                  'Safety and compliance first, with rigorous site-specific risk management, SWMS, compliance documentation and safe work practices on every project.',
+                  'Maintenance history and compliance reporting to support audits, warranty requirements, statutory obligations and informed asset management decisions.',
+                  'Advanced diagnostics, testing and system optimisation, including laser alignment, air balancing, thermal imaging, vibration analysis, acoustic testing, VSD commissioning and optimisation, BMS controls and integration, and mechanical plant performance analysis.',
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-3">
                     <ShieldCheck className="w-5 h-5 text-blue-600 mt-0.5 shrink-0" />
@@ -278,10 +284,10 @@ const CommercialSite = () => {
               </p>
               <div className="grid grid-cols-2 gap-4 mb-8">
                 {[
-                  { icon: Thermometer, name: 'Thermal imaging', detail: 'FLIR scanning to detect heat anomalies, refrigerant leaks and electrical faults non-invasively.' },
+                  { icon: Thermometer, name: 'Thermal imaging', detail: 'Thermal imaging to detect heat anomalies in electrical panels, switchboards, motor windings, bearings and mechanical components — identifying faults before they cause failure.' },
                   { icon: Crosshair, name: 'Laser alignment', detail: 'Precision shaft and belt alignment for pumps, fans and motors — reducing vibration and wear.' },
                   { icon: ScanLine, name: 'Vibration analysis', detail: 'Early detection of bearing wear, imbalance and misalignment before they cause failure.' },
-                  { icon: Zap, name: 'Acoustic testing', detail: 'Ultrasonic detection of compressed air leaks, bearing defects and valve issues.' },
+                  { icon: Zap, name: 'Air balancing', detail: 'Precise measurement and adjustment of airflow across supply and return air systems to ensure correct distribution, comfort and system efficiency.' },
                 ].map((tool) => (
                   <div key={tool.name} className="bg-white/5 border border-white/10 rounded-xl p-4">
                     <div className="flex items-center gap-2 mb-2">
@@ -354,7 +360,7 @@ const CommercialSite = () => {
                 <BadgeCheck className="w-6 h-6 text-white" />
               </div>
               <h3 className="text-xl font-bold mb-3">Focused where it matters</h3>
-              <p className="text-slate-400 leading-relaxed">HVAC and mechanical is all we do. That focus means deeper expertise, sharper diagnostics and more reliable outcomes on every job.</p>
+              <p className="text-slate-400 leading-relaxed">Air conditioning and mechanical is all we do. That focus means deeper expertise, sharper diagnostics and more reliable outcomes on every job.</p>
             </div>
           </div>
         </div>
@@ -365,7 +371,7 @@ const CommercialSite = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-14">
             <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Recent projects</h2>
-            <p className="text-lg text-slate-600">A snapshot of our commercial HVAC work across Sydney.</p>
+            <p className="text-lg text-slate-600">A snapshot of our commercial air conditioning work across Sydney.</p>
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
             {galleryPhotos.map((photo, i) => (

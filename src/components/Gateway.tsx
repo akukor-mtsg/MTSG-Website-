@@ -1,17 +1,21 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Building2, Home, ArrowRight } from 'lucide-react'
+import { Helmet } from 'react-helmet-async'
 
 const Gateway = () => {
   return (
     <div className="min-h-screen bg-slate-950 text-white flex flex-col">
+      <Helmet>
+        <title>MTSG Air Conditioning Sydney | Split System, Ducted & Multi-Head Specialists</title>
+        <meta name="description" content="Sydney's trusted air conditioning specialists. Expert split system, ducted and multi-head installation, servicing and repairs across Greater Sydney. Call (02) 4401 9847." />
+      </Helmet>
       <header className="flex items-center justify-center py-10 md:py-16">
-        <div className="text-center">
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight">MTSG</h1>
-          <p className="text-slate-400 uppercase tracking-[0.2em] text-sm mt-2">
-            Air Conditioning
-          </p>
-        </div>
+        <img
+          src="/images/mtsg-logo-cropped.svg"
+          alt="MTSG Air Conditioning"
+          className="h-16 md:h-20 w-auto object-contain"
+        />
       </header>
 
       <main className="flex-1 flex items-center justify-center p-6">
@@ -21,8 +25,8 @@ const Gateway = () => {
               Sydney's climate-control specialists
             </h2>
             <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-              Select the site that matches your needs. We keep commercial and residential
-              work separate so each audience sees the right expertise.
+              Mech-Tech Services Group, for all your Commercial and Residential Air Conditioning,
+              Ventilation, and Mechanical Services needs.
             </p>
           </div>
 

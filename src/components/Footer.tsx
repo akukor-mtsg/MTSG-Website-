@@ -55,7 +55,10 @@ export const Footer = ({ branch: _branch }: FooterProps) => {
                 <Link to="/residential" className="hover:text-white transition-colors">Residential</Link>
               </li>
               <li>
-                <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
+                <Link to="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
+              </li>
+              <li>
+                <Link to="/terms" className="hover:text-white transition-colors">Terms & Conditions</Link>
               </li>
             </ul>
           </div>

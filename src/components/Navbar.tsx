@@ -21,6 +21,7 @@ const navConfig = {
     links: [
       { label: 'Services', href: '#services' },
       { label: 'Why MTSG', href: '#why' },
+      { label: 'AC Sizing', href: '#sizing-tool' },
       { label: 'Brands', href: '#brands' },
       { label: 'Contact', href: '#contact' },
     ],

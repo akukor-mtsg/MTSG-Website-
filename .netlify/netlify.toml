@@ -1,16 +1,15 @@
+functionsDirectory = "C:\\Users\\andre\\CascadeProjects\\mtsg-website\\netlify\\functions"
+functionsDirectoryOrigin = "default"
+headersOrigin = "config"
 redirectsOrigin = "config"
 plugins = []
-headers = []
-
-[functions]
-
-[functions."*"]
 
 [build]
 publish = "C:\\Users\\andre\\CascadeProjects\\mtsg-website\\dist"
 publishOrigin = "config"
 commandOrigin = "config"
 command = "npm run build"
+functions = "C:\\Users\\andre\\CascadeProjects\\mtsg-website\\netlify\\functions"
 
 [build.environment]
 
@@ -25,6 +24,21 @@ command = "npm run build"
 [build.processing.js]
 
 [build.services]
+
+[functions]
+
+[functions."*"]
+
+[[headers]]
+for = "/*"
+
+[headers.values]
+X-Frame-Options = "DENY"
+X-Content-Type-Options = "nosniff"
+Referrer-Policy = "strict-origin-when-cross-origin"
+Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'"
+Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
 
 [[redirects]]
 from = "/*"

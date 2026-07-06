@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mtsg-air-conditioning.netlify.app/sitemap.xml
